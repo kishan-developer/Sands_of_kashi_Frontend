@@ -11,7 +11,7 @@ import DiningExperience from './Home/DiningExperience';
 
 export default function page() {
   return (
-    <div className={`w-full bg-[#FFFFFF]`}> 
+    <div className="w-full bg-[#FFFFFF] overflow-x-hidden">
 
       <Hero />
 

@@ -70,46 +70,38 @@ export default function RoomsGridSection() {
   const [bookingRoom, setBookingRoom] = useState<Room | null>(null);
 
   return (
-    <section className="py-20 bg-white"> 
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-14 sm:py-16 md:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <span className="w-12 h-[1px] bg-[#c5a37f]"></span>
-            <p className="text-[#c5a37f] font-medium uppercase tracking-[0.2em] text-sm">
+        <div className="text-center mb-10 sm:mb-12 md:mb-16">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+            <span className="w-8 sm:w-12 h-[1px] bg-[#c5a37f]"></span>
+            <p className="text-[#c5a37f] font-medium uppercase tracking-[0.2em] text-xs sm:text-sm">
               Rooms
             </p>
-            <span className="w-12 h-[1px] bg-[#c5a37f]"></span>
+            <span className="w-8 sm:w-12 h-[1px] bg-[#c5a37f]"></span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-serif text-[#1a1a1a]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#1a1a1a]">
             Our Rooms
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto mt-4">
+          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto mt-3 sm:mt-4">
             Discover comfort and elegance in our selection of rooms crafted for a luxurious stay.
           </p>
         </div>
 
-        {/* Heading */}
-        {
-        /* 
-        <div className="text-center mb-14">
-          <h1 className="text-4xl md:text-5xl font-serif text-[#8c735a]">Our Rooms</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto mt-4">
-            Discover comfort and elegance in our selection of rooms crafted for a luxurious stay.
-          </p>
-        </div> 
-        */
-        }
-
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {rooms.map((room) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+          {rooms.map((room, index) => (
             <div
               key={room.id}
-              className="rounded-lg overflow-hidden shadow-md group"
+              className={`rounded-lg overflow-hidden shadow-md group flex flex-col bg-white ${
+                rooms.length === 3 && index === 2
+                  ? "md:col-span-2 md:max-w-md md:mx-auto lg:col-span-1 lg:max-w-none w-full"
+                  : ""
+              }`}
             >
-              <div className="relative h-[360px] overflow-hidden">
+              <div className="relative h-[240px] sm:h-[280px] md:h-[300px] lg:h-[340px] overflow-hidden">
                 <Image
                   src={room.image}
                   alt={room.title}
@@ -128,44 +120,44 @@ export default function RoomsGridSection() {
                 )}
               </div>
 
-              <div className="p-4 bg-white">
+              <div className="p-5 sm:p-6 bg-white flex flex-col flex-1">
 
                 {/* Title */}
-                <h3 className="text-2xl font-serif text-[#8c735a] mb-3">{room.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-serif text-[#8c735a] mb-3">{room.title}</h3>
 
                 {/* Info */}
                 <div className="space-y-2 text-gray-700 text-sm mb-4">
                   <p className="flex items-center gap-2">
-                    <Bed className="w-4 h-4" /> {room.bed}
+                    <Bed className="w-4 h-4 shrink-0" /> {room.bed}
                   </p>
                   <p className="flex items-center gap-2">
-                    <ShowerHead className="w-4 h-4" /> {room.bathroom}
+                    <ShowerHead className="w-4 h-4 shrink-0" /> {room.bathroom}
                   </p>
                   <p className="flex items-center gap-2">
-                    <Ruler className="w-4 h-4" /> {room.size}
+                    <Ruler className="w-4 h-4 shrink-0" /> {room.size}
                   </p>
                   <p className="flex items-center gap-2">
-                    <Users className="w-4 h-4" /> {room.capacity}
+                    <Users className="w-4 h-4 shrink-0" /> {room.capacity}
                   </p>
                 </div>
 
-                <p className="text-2xl font-bold text-[#8c735a] mb-4">
+                <p className="text-xl sm:text-2xl font-bold text-[#8c735a] mb-5">
                   {room.price}
                 </p>
 
                 {/* Buttons */}
-                <div className="flex flex-wrap gap-3">
+                <div className="mt-auto flex flex-col sm:flex-row gap-3">
                   <Link
                     href={room.url as Route}
                     target="_blank"
-                    className="px-4 py-2 border border-[#8c735a] text-[#8c735a] rounded-md hover:bg-[#8c735a] hover:text-white transition"
+                    className="flex-1 text-center px-4 py-2.5 border border-[#8c735a] text-[#8c735a] text-sm font-medium rounded-md hover:bg-[#8c735a] hover:text-white transition"
                   >
                     View Details
                   </Link>
 
                   <button
                     onClick={() => setBookingRoom(room)}
-                    className="px-4 py-2 bg-[#8c735a] text-white rounded-md hover:bg-[#705c49] transition"
+                    className="flex-1 text-center px-4 py-2.5 bg-[#8c735a] text-white text-sm font-medium rounded-md hover:bg-[#705c49] transition cursor-pointer"
                   >
                     Book Your Stay
                   </button>
@@ -178,16 +170,16 @@ export default function RoomsGridSection() {
 
       {/* Room Details Modal */}
       {modalRoom && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-white max-w-lg w-full p-6 rounded-lg relative">
-            <button onClick={() => setModalRoom(null)} className="absolute top-3 right-3">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 rounded-lg relative">
+            <button onClick={() => setModalRoom(null)} className="absolute top-3 right-3 p-1">
               <X className="w-6 h-6 text-[#8c735a]" />
             </button>
 
-            <Image src={modalRoom.image} alt={modalRoom.title} width={400} height={240} className="w-full mt-5 h-60 object-cover rounded-md mb-4" />
+            <Image src={modalRoom.image} alt={modalRoom.title} width={400} height={240} className="w-full mt-5 h-52 sm:h-60 object-cover rounded-md mb-4" />
             <h1 className="text-2xl font-serif mb-2">{modalRoom.title}</h1>
 
-            <div className="space-y-2 text-gray-700">
+            <div className="space-y-2 text-gray-700 text-sm sm:text-base">
               <p><strong>Bed:</strong> {modalRoom.bed}</p>
               <p><strong>Bathroom:</strong> {modalRoom.bathroom}</p>
               <p><strong>Size:</strong> {modalRoom.size}</p>
@@ -198,7 +190,7 @@ export default function RoomsGridSection() {
 
             <Link
               href="/booking"
-              className="px-2 py-2 bg-[#8c735a] mt-10 text-white rounded-md hover:bg-[#705c49] transition block text-center"
+              className="px-4 py-2.5 bg-[#8c735a] mt-8 text-white rounded-md hover:bg-[#705c49] transition block text-center"
             >
               Book Now
             </Link>

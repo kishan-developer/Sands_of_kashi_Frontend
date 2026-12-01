@@ -82,38 +82,41 @@ export function Gallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   return (
-    <section id="gallery" className="py-24 px-6 bg-white">
+    <section id="gallery" className="py-14 sm:py-16 md:py-24 px-4 sm:px-6 bg-white">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <span className="w-12 h-[1px] bg-[#c5a37f]"></span>
-            <p className="text-[#c5a37f] font-medium uppercase tracking-[0.2em] text-sm">
+        <div className="text-center mb-10 sm:mb-12 md:mb-16">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+            <span className="w-8 sm:w-12 h-[1px] bg-[#c5a37f]"></span>
+            <p className="text-[#c5a37f] font-medium uppercase tracking-[0.2em] text-xs sm:text-sm">
               Gallery
             </p>
-            <span className="w-12 h-[1px] bg-[#c5a37f]"></span>
+            <span className="w-8 sm:w-12 h-[1px] bg-[#c5a37f]"></span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-serif text-[#1a1a1a]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#1a1a1a] leading-tight">
             Explore Our <span className="text-[#C9A96E]">Beautiful Spaces</span>
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto mt-4">
+          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto mt-3 sm:mt-4">
             Take a visual tour through our stunning property and facilities
           </p>
         </div>
 
         {/* Gallery Grid */}
-        {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {galleryImages.map((image, index) => (
             <div
               key={image.id}
-              className={`group relative overflow-hidden rounded-2xl cursor-pointer ${index === 0 ? "sm:col-span-2 sm:row-span-2" : ""
-                }`}
+              className={`group relative overflow-hidden rounded-2xl cursor-pointer ${
+                index === 0 ? "sm:col-span-2 lg:row-span-2" : ""
+              }`}
               onClick={() => setSelectedImage(index)}
             >
               <div
-                className={`relative ${index === 0 ? "h-[600px]" : "h-72"
-                  }`}
+                className={`relative ${
+                  index === 0
+                    ? "h-64 sm:h-80 md:h-96 lg:h-[592px]"
+                    : "h-60 sm:h-64 md:h-72"
+                }`}
               >
                 <ImageWithFallback
                   src={image.url}
@@ -122,13 +125,12 @@ export function Gallery() {
                 />
 
                 {/* Text Overlay */}
-                <div className="absolute bottom- left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-gradient-to-t from-black/60 to-transparent">
-
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 translate-y-0 lg:translate-y-full lg:group-hover:translate-y-0 transition-transform duration-500 bg-gradient-to-t from-black/75 via-black/30 to-transparent">
                   <div className="text-white">
-                    <div className="text-xs text-[#C9A96E] mb-1 uppercase tracking-wider">
+                    <div className="text-[11px] sm:text-xs text-[#C9A96E] mb-0.5 sm:mb-1 uppercase tracking-wider">
                       {image.category}
                     </div>
-                    <div className="text-lg">{image.title}</div>
+                    <div className="text-base sm:text-lg font-medium">{image.title}</div>
                   </div>
                 </div>
               </div>
@@ -147,13 +149,14 @@ export function Gallery() {
           />
 
           {/* Modal Wrapper */}
-          <div className="relative h-full flex items-center justify-center p-4 md:p-8">
+          <div className="relative h-full flex items-center justify-center p-3 sm:p-6 md:p-8">
             {/* Close Button */}
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 md:top-8 md:right-8 w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-all z-10"
+              aria-label="Close gallery"
+              className="absolute top-3 right-3 sm:top-6 sm:right-6 md:top-8 md:right-8 w-10 h-10 sm:w-12 sm:h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-all z-20"
             >
-              <X className="text-white" size={24} />
+              <X className="text-white" size={22} />
             </button>
 
             {/* Previous Button - Left side */}
@@ -164,7 +167,8 @@ export function Gallery() {
                   prev === 0 ? galleryImages.length - 1 : (prev ?? 0) - 1
                 );
               }}
-              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-all z-10"
+              aria-label="Previous image"
+              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/15 hover:bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center transition-all z-20"
             >
               <svg className="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -172,12 +176,12 @@ export function Gallery() {
             </button>
 
             {/* Content Wrapper */}
-            <div className="relative max-w-6xl w-full flex flex-col items-center justify-center" onClick={(e) => e.stopPropagation()}>
+            <div className="relative max-w-5xl w-full px-11 sm:px-16 md:px-20 flex flex-col items-center justify-center" onClick={(e) => e.stopPropagation()}>
               <div className="relative w-full flex items-center justify-center">
                 <ImageWithFallback
                   src={galleryImages[selectedImage].url}
                   alt={galleryImages[selectedImage].title}
-                  className="w-full h-auto max-h-[75vh] md:max-h-[80vh] object-contain rounded-lg"
+                  className="w-full h-auto max-h-[70vh] sm:max-h-[75vh] md:max-h-[80vh] object-contain rounded-lg"
                 />
               </div>
 
@@ -185,7 +189,7 @@ export function Gallery() {
                 <div className="text-xs md:text-sm text-[#C9A96E] uppercase tracking-wider mb-1 md:mb-2">
                   {galleryImages[selectedImage].category}
                 </div>
-                <div className="text-lg md:text-2xl">{galleryImages[selectedImage].title}</div>
+                <div className="text-base sm:text-lg md:text-2xl">{galleryImages[selectedImage].title}</div>
               </div>
             </div>
 
@@ -199,7 +203,8 @@ export function Gallery() {
                     : (prev ?? 0) + 1
                 );
               }}
-              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-all z-10"
+              aria-label="Next image"
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/15 hover:bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center transition-all z-20"
             >
               <svg className="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

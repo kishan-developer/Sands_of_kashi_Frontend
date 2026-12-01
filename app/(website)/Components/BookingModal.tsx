@@ -92,13 +92,14 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between">
+        <div className="sticky top-0 bg-white border-b border-gray-200 p-4 sm:p-6 flex items-center justify-between z-10">
           <div>
-            <h2 className="text-2xl font-serif text-[#1a1a1a]">Book Your Stay...</h2>
-            <p className="text-sm text-gray-600 mt-1">{placeName || 'Sands of Kashi'}</p>
+            <h2 className="text-xl sm:text-2xl font-serif text-[#1a1a1a]">Book Your Stay...</h2>
+            <p className="text-xs sm:text-sm text-gray-600 mt-1">{placeName || 'Sands of Kashi'}</p>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close booking modal"
             className="p-2 hover:bg-gray-100 rounded-full transition-colors"
           >
             <X size={20} className="text-gray-600" />
@@ -106,9 +107,9 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+            <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
               <User size={16} className="text-[#c5a37f]" />
               Full Name
             </label>
@@ -118,13 +119,13 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
               required
               value={formData.name}
               onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+              className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
               placeholder="Enter your full name"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+            <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
               <Mail size={16} className="text-[#c5a37f]" />
               Email Address
             </label>
@@ -134,13 +135,13 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
               required
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+              className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
               placeholder="Enter your email"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+            <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
               <Phone size={16} className="text-[#c5a37f]" />
               Phone Number
             </label>
@@ -150,13 +151,13 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
               required
               value={formData.phone}
               onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+              className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
               placeholder="Enter your phone number"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+            <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
               <Home size={16} className="text-[#c5a37f]" />
               Room Type
             </label>
@@ -165,18 +166,20 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
               required
               value={formData.roomType}
               onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+              className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all bg-white"
             >
               <option value="Standard Room">Standard Room</option>
               <option value="Executive Room">Executive Room</option>
               <option value="Royal Suite Room">Royal Suite Room</option>
-              <option value={placeName}>{placeName}</option>
+              {placeName && (
+                <option value={placeName}>{placeName}</option>
+              )}
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+              <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
                 <Calendar size={16} className="text-[#c5a37f]" />
                 Check-In
               </label>
@@ -186,11 +189,11 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
                 required
                 value={formData.checkIn}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+              <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
                 <Calendar size={16} className="text-[#c5a37f]" />
                 Check-Out
               </label>
@@ -200,14 +203,14 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
                 required
                 value={formData.checkOut}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                 Adults *
               </label>
               <select
@@ -215,7 +218,7 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
                 required
                 value={formData.adults}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+                className="w-full px-2.5 sm:px-4 py-2.5 sm:py-3 text-sm border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all bg-white"
               >
                 {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
                   <option key={num} value={num}>{num}</option>
@@ -223,7 +226,7 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                 Children *
               </label>
               <select
@@ -231,7 +234,7 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
                 required
                 value={formData.children}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+                className="w-full px-2.5 sm:px-4 py-2.5 sm:py-3 text-sm border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all bg-white"
               >
                 {Array.from({ length: 11 }, (_, i) => i).map((num) => (
                   <option key={num} value={num}>{num}</option>
@@ -239,7 +242,7 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                 Rooms *
               </label>
               <select
@@ -247,7 +250,7 @@ export default function BookingModal({ isOpen, onClose, placeName }: BookingModa
                 required
                 value={formData.numberOfRooms}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all"
+                className="w-full px-2.5 sm:px-4 py-2.5 sm:py-3 text-sm border border-gray-300 text-black rounded-lg focus:ring-2 focus:ring-[#c5a37f] focus:border-transparent outline-none transition-all bg-white"
               >
                 {Array.from({ length: 5 }, (_, i) => i + 1).map((num) => (
                   <option key={num} value={num}>{num}</option>

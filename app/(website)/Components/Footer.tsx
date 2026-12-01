@@ -14,7 +14,7 @@ export default function Footer() {
   
 
   return (
-    <footer className="bg-[#f8f7f5] pt-20 pb-10 relative overflow-hidden">
+    <footer className="bg-[#f8f7f5] pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10 relative overflow-hidden">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 left-0 opacity-5 pointer-events-none">
         <svg width="300" height="300" viewBox="0 0 200 200">
@@ -24,44 +24,39 @@ export default function Footer() {
         </svg>
       </div>
 
-
-
-
-      <div className="max-w-7xl mx-auto px-2 md:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Newsletter Section */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-20">
-          <h1 className="text-3xl md:text-6xl font-serif text-[#1a1a1a]">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 lg:gap-8 mb-12 sm:mb-16 md:mb-20">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#1a1a1a]">
             Join Our Newsletter
           </h1>
           <div className="relative w-full max-w-md">
-            <div className="flex items-center bg-white p-2 rounded-lg shadow-sm border border-gray-100">
+            <div className="flex items-center bg-white p-1.5 sm:p-2 rounded-lg shadow-sm border border-gray-100 gap-2">
               <input
                 type="email"
                 placeholder="Enter your mail"
-                className="flex-grow px-2 md:px-4 py-2 outline-none text-gray-600 bg-transparent"
+                className="flex-1 min-w-0 px-3 sm:px-4 py-2 text-sm sm:text-base outline-none text-gray-600 bg-transparent"
               />
-              <button className="bg-[#b48f6a] hover:bg-[#8c735a] text-white px-2 md:px-6 py-3 rounded-md transition-colors text-sm font-medium">
+              <button className="shrink-0 bg-[#b48f6a] hover:bg-[#8c735a] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-md transition-colors text-xs sm:text-sm font-medium cursor-pointer">
                 Subscribe
-              </button> 
+              </button>
             </div>
           </div>
         </div>
 
         {/* Links Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-8 mb-12">
           {/* Brand Info */}
-          <div className="space-y-6 ">
+          <div className="space-y-4 sm:space-y-6">
             <div className="flex items-center gap-2">
-
               <Image src="/logo.png" alt="logo" width={56} height={56} className="h-14 w-auto" />
-              {/* <h3 className="text-2xl font-serif text-[#1a1a1a]">Sands Of Kashi</h3> */}
             </div>
 
-            <p className="text-gray-500 leading-relaxed text-lg">
+            <p className="text-gray-500 leading-relaxed text-sm sm:text-base">
               Experience the rich cultural heritage of Varanasi with a blend of modern comfort and traditional elegance.
             </p>
 
-            <div className="pt-4 opacity-20">
+            <div className="pt-2 opacity-20">
               <svg width="100" height="40" viewBox="0 0 100 40">
                 <path d="M0 20 Q 25 0, 50 20 T 100 20" fill="none" stroke="currentColor" strokeWidth="2" />
               </svg>
@@ -69,10 +64,10 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="">
-            <h4 className="text-lg text-black font-serif mb-6">Quick Links</h4>
-            <ul className="space-y-4 text-md text-gray-500">
-              <li><Link href="/rooms" className="hover:text-[#b48f6a] transition-colors">Rooms & Suites</Link></li>
+          <div>
+            <h4 className="text-lg text-black font-serif mb-4 sm:mb-6">Quick Links</h4>
+            <ul className="space-y-3 sm:space-y-4 text-sm sm:text-base text-gray-500">
+              <li><Link href="/rooms" className="hover:text-[#b48f6a] transition-colors">Rooms &amp; Suites</Link></li>
               <li><Link href="/resturant" className="hover:text-[#b48f6a] transition-colors">Resturant</Link></li>
               <li><Link href="/about" className="hover:text-[#b48f6a] transition-colors">About</Link></li>
               <li><Link href="/blogs" className="hover:text-[#b48f6a] transition-colors">Blogs</Link></li>
@@ -81,48 +76,46 @@ export default function Footer() {
           </div>
 
           {/* Guest Service */}
-          <div className="">
-            <h4 className="text-lg text-black font-serif mb-6">Guest Service</h4>
-            <ul className="space-y-4 text-md text-gray-500">
+          <div>
+            <h4 className="text-lg text-black font-serif mb-4 sm:mb-6">Guest Service</h4>
+            <ul className="space-y-3 sm:space-y-4 text-sm sm:text-base text-gray-500">
               <li>24/7 Front Desk</li>
               <li>Parking</li>
-              <li> Room Service</li>
+              <li>Room Service</li>
               <li>Free Wi-Fi</li>
               <li><Link href="/resturant" className="hover:text-[#b48f6a] transition-colors">Resturant</Link></li>
-
             </ul>
           </div>
 
           {/* Contact Us */}
-          <div className="">
-            <h4 className="text-lg text-black font-serif mb-6">Contact Us</h4>
-            <ul className="space-y-4 text-md text-gray-500">
-              <li className="flex items-center gap-3">
-                <Phone size={20} className="text-[#b48f6a]" />
-                +91-7522801564, +91-5423533526
+          <div>
+            <h4 className="text-lg text-black font-serif mb-4 sm:mb-6">Contact Us</h4>
+            <ul className="space-y-3.5 sm:space-y-4 text-sm sm:text-base text-gray-500">
+              <li className="flex items-start gap-3">
+                <Phone size={18} className="text-[#b48f6a] shrink-0 mt-1" />
+                <span className="break-words">+91-7522801564, +91-5423533526</span>
               </li>
 
-              <li className="flex items-center gap-3">
-                <Mail size={20} className="text-[#b48f6a]" />
-                info@Sandsofkashi.com , Sandsofkashi@gmail.com
+              <li className="flex items-start gap-3">
+                <Mail size={18} className="text-[#b48f6a] shrink-0 mt-1" />
+                <span className="break-all sm:break-words">info@Sandsofkashi.com, Sandsofkashi@gmail.com</span>
               </li>
 
-              <li className="flex items-center gap-3">
-                <MapPinCheck className="text-[#b48f6a] w-10 h-10" />
-                C 19/27-14-A-C, Opposite Sigra P.S. Gulab Bagh Colony, Varanasi 221002
+              <li className="flex items-start gap-3">
+                <MapPinCheck size={18} className="text-[#b48f6a] shrink-0 mt-1" />
+                <span>C 19/27-14-A-C, Opposite Sigra P.S. Gulab Bagh Colony, Varanasi 221002</span>
               </li>
-
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-10 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-6">
-          <a href="https://www.linkedin.com/in/kishan-kumar-ray-372972234/" target="_blank" className="text-gray-400 text-md">
+        <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6 text-center md:text-left">
+          <a href="https://www.linkedin.com/in/kishan-kumar-ray-372972234/" target="_blank" className="text-gray-400 text-xs sm:text-sm md:text-base">
             Copyright © 2026 Coral-Group Developed By &quot;Kishan Kumar Ray&quot;
           </a>
 
-          <div className="flex items-center gap-2 md:gap-8 text-md text-gray-500">
+          <div className="flex items-center gap-4 sm:gap-6 text-sm sm:text-base text-gray-500">
             <Link href="#" className="hover:text-[#b48f6a]">Facebook</Link>
             <span className="text-gray-300">|</span>
             <Link href="#" className="hover:text-[#b48f6a]">Linkedin</Link>
@@ -133,7 +126,8 @@ export default function Footer() {
           {/* Scroll to Top */}
           <button
             onClick={scrollToTop}
-            className="bg-[#b48f6a] text-white p-3 rounded-md hover:bg-[#8c735a] transition-all shadow-lg"
+            aria-label="Scroll to top"
+            className="bg-[#b48f6a] text-white p-3 rounded-md hover:bg-[#8c735a] transition-all shadow-lg cursor-pointer"
           >
             <ArrowUp size={20} />
           </button>

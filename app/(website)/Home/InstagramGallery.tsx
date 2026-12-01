@@ -21,26 +21,26 @@ const instaReels: InstagramReel[] = [
 
 export default function InstagramGallery() {
   return (
-    <section className="py-20 bg-[#fffcf9]">
-      <div className="max-w-[1400px] mx-auto px-6">
+    <section className="py-14 sm:py-16 md:py-20 bg-[#fffcf9]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
         
         {/* Header Section */}
-        <div className="text-center mb-14">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <span className="w-10 h-[1px] bg-[#c5a37f]"></span>
+        <div className="text-center mb-10 sm:mb-12 md:mb-14">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+            <span className="w-8 sm:w-10 h-[1px] bg-[#c5a37f]"></span>
             <p className="text-[#c5a37f] font-medium uppercase tracking-[0.2em] text-xs md:text-sm">
               Featured Reels
             </p>
-            <span className="w-10 h-[1px] bg-[#c5a37f]"></span>
+            <span className="w-8 sm:w-10 h-[1px] bg-[#c5a37f]"></span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-serif text-[#1a1a1a] mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#1a1a1a] mb-3 sm:mb-4">
             Follow on Instagram
           </h1>
           <a 
             href="https://www.instagram.com/sandsofkashi/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[#1a1a1a] hover:text-[#c5a37f] font-medium transition-colors border-b border-[#1a1a1a] pb-1 hover:border-[#c5a37f]"
+            className="inline-flex items-center gap-2 text-sm sm:text-base text-[#1a1a1a] hover:text-[#c5a37f] font-medium transition-colors border-b border-[#1a1a1a] pb-1 hover:border-[#c5a37f]"
           >
             <Instagram size={18} /> @sandsofkashi
           </a>
@@ -48,17 +48,15 @@ export default function InstagramGallery() {
 
         {/* Video Reels Grid */}
         {/* 2 Rows of 4 on Desktop (lg), 2 on tablet (sm), 1 on mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {instaReels.map((reel) => (
             <div 
               key={reel.id} 
-              className="w-full bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden flex justify-center"
+              className="w-full max-w-[380px] sm:max-w-none mx-auto bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden flex justify-center"
             >
               <iframe
                 src={`${reel.link}embed/`}
-                width="100%"
-                height="560"
-                className="border-none bg-transparent"
+                className="w-full h-[460px] sm:h-[500px] lg:h-[540px] border-none bg-transparent"
                 scrolling="no"
                 allow="encrypted-media"
                 loading="lazy"

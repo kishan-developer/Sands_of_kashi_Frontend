@@ -97,14 +97,14 @@ const ChatBot = () => {
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 pointer-events-none">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 pointer-events-none flex flex-col items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="pointer-events-auto mb-4 w-[380px] h-[620px] bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col"
+            className="pointer-events-auto mb-3 sm:mb-4 w-[calc(100vw-2rem)] sm:w-[380px] h-[min(560px,calc(100vh-7rem))] sm:h-[min(620px,calc(100vh-8rem))] bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col"
           >
             {/* Header */}
             <div className="bg-[#1a2b4b] p-4 flex items-center justify-between text-white">
@@ -281,7 +281,7 @@ const ChatBot = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="pointer-events-auto w-16 h-16 bg-[#1a2b4b] text-white rounded-full flex items-center justify-center shadow-2xl relative border-4 border-white"
+        className="pointer-events-auto w-14 h-14 sm:w-16 sm:h-16 bg-[#1a2b4b] text-white rounded-full flex items-center justify-center shadow-2xl relative border-4 border-white"
         aria-label="Toggle Chat"
       >
         <AnimatePresence mode="wait">
